@@ -1,0 +1,90 @@
+import logo from "../assets/logo.svg";
+import { FaGoogle, FaInstagram, FaFacebookF } from "react-icons/fa";
+import { MdPhone, MdEmail, MdLocationOn } from "react-icons/md";
+import { links, products } from "../data/Data";
+
+export const Footer = () => {
+  return (
+    <footer>
+      <div className="footer-main">
+        {/* Brand Column */}
+        <div className="footer-brand">
+          <img src={logo} alt="Yasica Home Decor" className="footer-logo" />
+          <p className="footer-brand-desc">
+            Yasica Home Decor brings elegance and comfort with premium
+            furnishings. Based in Kolkata, we source the finest textiles from
+            Surat, Mumbai, and Japan to offer luxurious curtains, bedsheets,
+            blankets, and towels — crafted for quality and style.
+          </p>
+        </div>
+
+        {/* Useful Links */}
+        <div className="footer-col">
+          <h3 className="footer-col-heading">Useful Links</h3>
+          <ul className="footer-links-list">
+            {links.map((link) => (
+              <li key={link}>
+                <a href="#" className="footer-link">
+                  {link}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Products */}
+        <div className="footer-col">
+          <h3 className="footer-col-heading">Products</h3>
+          <ul className="footer-links-list">
+            {products.map((product) => (
+              <li key={product}>
+                <a href="#" className="footer-link">
+                  {product}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Contact Details */}
+        <div className="footer-col">
+          <h3 className="footer-col-heading">Contact Details</h3>
+          <ul className="footer-contact-list">
+            <li className="footer-contact-item">
+              <MdPhone className="footer-contact-icon" />
+              <span>8910 978 324</span>
+            </li>
+            <li className="footer-contact-item">
+              <MdEmail className="footer-contact-icon" />
+              <span>yasicahomedecor@gmail.com</span>
+            </li>
+            <li className="footer-contact-item">
+              <MdLocationOn className="footer-contact-icon" />
+              <span>
+                6, Italgacha Rd, Motilal Colony, Rajbari, Dum Dum, Kol_79
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Social Icons */}
+      <div className="footer-socials">
+        <a href="#" className="footer-social-btn" aria-label="Google">
+          <FaGoogle />
+        </a>
+        <a href="#" className="footer-social-btn" aria-label="Instagram">
+          <FaInstagram />
+        </a>
+        <a href="#" className="footer-social-btn" aria-label="Facebook">
+          <FaFacebookF />
+        </a>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="footer-bottom">
+        <p>Copyright &copy; 2025 Yasica Home Decor.</p>
+      </div>
+    </footer>
+  );
+};

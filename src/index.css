@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: "Poppins", sans-serif;
+    }
+
+    .font-ballet {
+        font-family: "Playfair Display", cursive !important;
+    }
+}
+
+@layer components {
+
+    /* Smooth scroll */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 80px;
+        z-index: 1000;
+
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
+
+        color: white;
+    }
+
+    /* Container */
+    .nav-container {
+        max-width: 1200px;
+        height: 100%;
+        margin: 0 auto;
+        padding: 0 20px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Logo */
+    .logo {
+        height: 50px;
+    }
+
+    /* Desktop nav */
+    .nav-list {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    /* Links */
+    .nav-link {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        position: relative;
+    }
+
+    /* Hover underline */
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background: #ffcc00;
+        transition: width 0.3s;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+    /* Toggle button */
+    .nav-toggle {
+        display: none;
+        font-size: 2rem;
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* ---------------- MOBILE ---------------- */
+    @media (max-width: 768px) {
+        .nav-toggle {
+            display: block;
+        }
+
+        .nav-menu {
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(8px);
+
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+
+            transition: all 0.3s ease;
+        }
+
+        .nav-open .nav-menu {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .nav-list {
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+        }
+    }
+
+    .hero {
+        @apply relative h-screen w-full overflow-hidden;
+    }
+
+    .hero-img {
+        @apply absolute inset-0 w-full h-full object-cover;
+    }
+
+    .hero-overlay {
+        @apply absolute inset-0 bg-black/40;
+    }
+
+    .hero-content {
+        @apply relative z-10 flex flex-col items-center justify-center h-full text-center gap-6 px-4;
+    }
+
+    .hero-subtitle {
+        @apply text-white text-5xl font-bold;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+    }
+
+    .hero-title {
+        @apply text-white text-5xl md:text-7xl leading-tight;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+    }
+
+    .hero-btn {
+        @apply bg-amber-400 text-black px-10 py-5 rounded-full text-2xl hover:bg-amber-500 transition;
+    }
+
+    /* ── HOW IT WORKS SECTION ── */
+    .section-how {
+        @apply bg-brand-light py-16 px-6 md:px-16 text-center;
+    }
+
+    .how-heading {
+        @apply mb-12;
+    }
+
+    .how-title {
+        @apply text-3xl md:text-4xl font-extrabold text-brand-dark;
+        font-family: "Playfair Display", serif;
+    }
+
+    .how-subtitle {
+        @apply mt-2 text-xl text-brand-tan;
+    }
+
+    .how-grid {
+        /* Responsive Grid: 1 col on mobile, 2 on tablet, 4 on desktop */
+        @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-10 md:gap-5;
+    }
+
+    .step-card {
+        @apply flex flex-col items-center gap-2 text-center;
+    }
+
+    .step-img {
+        @apply object-cover rounded-2xl w-full h-[300px] md:w-[350px];
+    }
+
+    .step-content {
+        @apply flex flex-row items-center mt-4 text-left;
+    }
+
+    .step-number {
+        @apply text-brand-coffee;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 6rem;
+        /* Slightly smaller for mobile scaling */
+        @apply md:text-[9rem];
+        line-height: 1;
+        min-width: 55px;
+        margin-top: -10px;
+        margin-right: 10px;
+        margin-bottom: 15px;
+    }
+
+    .step-title {
+        @apply text-2xl md:text-3xl font-bold text-brand-dark;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+    }
+
+    .step-text {
+        @apply text-base md:text-lg text-brand-tan mt-1 leading-snug max-w-[180px];
+    }
+
+    /* ── ABOUT US SECTION ── */
+    .about-container {
+        /* Switches from Row to Column on Mobile */
+        @apply flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20 px-6 md:px-10 py-20 md:py-40 bg-brand-cream;
+    }
+
+    .about-content-wrapper {
+        @apply max-w-full lg:max-w-md flex flex-col gap-6 text-center lg:text-left;
+    }
+
+    .about-title {
+        @apply text-3xl md:text-5xl font-semibold text-brand-dark mb-2;
+        font-family: "Playfair Display", serif;
+    }
+
+    .about-description {
+        @apply text-lg md:text-xl text-brand-tan leading-relaxed;
+    }
+
+    .aboutUs_span {
+        @apply text-brand-dark font-medium;
+    }
+
+    .about-image-wrapper {
+        /* Stacks images vertically on mobile */
+        @apply flex flex-col md:flex-row items-center md:items-end gap-6 mt-8 lg:mt-0;
+    }
+
+    .about-image-primary {
+        @apply object-cover shadow-md rounded-2xl;
+        width: 280px;
+        height: 400px;
+    }
+
+    .about-image-secondary {
+        @apply object-cover shadow-md rounded-2xl;
+        width: 240px;
+        height: 240px;
+        /* This margin only applies on larger screens to create the stagger effect */
+        @apply mb-0 md:mb-20;
+    }
+
+    .products-grid {
+        @apply grid grid-cols-2 h-screen;
+    }
+
+    .product-card {
+        @apply relative overflow-hidden cursor-pointer;
+    }
+
+    @media (max-width: 768px) {
+        .products-grid {
+            @apply grid-cols-1;
+            height: auto;
+        }
+
+        .product-card {
+            height: 60vw;
+        }
+    }
+
+    .product-card-img {
+        @apply w-full h-full object-cover transition-transform duration-500;
+    }
+
+    .product-card:hover .product-card-img {
+        @apply scale-110;
+    }
+
+    .product-card-overlay {
+        @apply absolute inset-0 flex flex-col items-center justify-center;
+        background: rgba(0, 0, 0, 0.25);
+    }
+
+    .product-card-border {
+        @apply flex flex-col items-center justify-center gap-4 border border-transparent transition-all duration-500;
+        width: 90%;
+        height: 90%;
+    }
+
+    .product-card:hover .product-card-border {
+        @apply border-white;
+    }
+
+    .product-card-title {
+        @apply text-white text-3xl md:text-4xl opacity-100 transition-all duration-300;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+    }
+
+    .product-card-btn {
+        @apply text-white text-sm px-6 py-2 rounded-full border border-white transition-all duration-300 opacity-0;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(4px);
+    }
+
+    .product-card:hover .product-card-btn {
+        @apply opacity-100;
+    }
+
+    .product-card-btn:hover {
+        @apply bg-white text-black;
+    }
+
+    .testimonial-section {
+        @apply bg-brand-cream py-24 px-6 md:px-20 relative overflow-hidden;
+    }
+
+    .testimonial-container {
+        @apply flex flex-col md:flex-row items-center justify-center gap-12 lg:gap-24 max-w-6xl mx-auto;
+    }
+
+    .testimonial-image {
+        @apply object-cover shadow-sm rounded-sm border border-black/5 rounded-xl;
+        width: 380px;
+        height: 480px;
+    }
+
+    .testimonial-content {
+        @apply max-w-xl text-left relative py-8;
+    }
+
+    .testimonial-quote-icon {
+        @apply absolute text-6xl text-brand-coffee/40 font-serif italic;
+    }
+
+    .testimonial-text {
+        @apply text-xl md:text-2xl text-brand-tan leading-relaxed font-light;
+
+    }
+
+    .testimonial-author {
+        @apply mt-10 font-bold text-brand-dark uppercase tracking-[0.2em] text-sm;
+    }
+
+    /* Slider Arrows */
+    .slider-arrow {
+        @apply absolute top-1/2 -translate-y-1/2 z-10 text-5xl text-brand-coffee/60 hover:text-brand-dark transition-all duration-300 cursor-pointer;
+    }
+
+    .contact-section {
+        @apply bg-brand-light py-32 px-6 md:px-16 flex justify-center items-center;
+    }
+
+    .contact-wrapper {
+        /* Set to relative so the absolute form stays inside this container */
+        @apply relative flex flex-col items-center max-w-6xl w-full mx-auto;
+    }
+
+    .contact-image-container {
+        /* Image stays on the left side of the wrapper */
+        @apply w-full md:w-3/4 mr-auto;
+    }
+
+    .contact-img {
+        @apply w-full h-[500px] md:h-[600px] object-cover rounded-xl shadow-lg;
+    }
+
+    .contact-form-card {
+        /* Use absolute to overlap. Adjust 'left' to move left/right, '-bottom' to move up/down */
+        @apply bg-white p-10 md:p-14 rounded-2xl shadow-2xl flex flex-col gap-6 text-center w-full md:w-[480px] z-10 md:absolute md:left-[55%] md:-bottom-16;
+    }
+
+    .contact-title {
+        @apply text-3xl md:text-4xl font-semibold text-brand-dark mb-5;
+        font-family: "Playfair Display", serif;
+    }
+
+    .contact-input-wrapper {
+        @apply flex flex-col gap-7;
+    }
+
+    .contact-input {
+        @apply w-full py-4 bg-transparent border-b border-brand-coffee/30 outline-none text-brand-dark placeholder:text-brand-tan/60 focus:border-brand-coffee transition-colors text-lg;
+    }
+
+    .contact-submit-btn {
+        @apply mt-8 bg-amber-400 text-brand-dark font-semibold py-4 px-12 rounded-full hover:bg-amber-500 transition-all uppercase tracking-widest text-lg;
+    }
+
+    /* ── FOOTER ── */
+    /* Paste this inside your @layer components { ... } block in index.css */
+
+    .footer-main {
+        @apply bg-brand-coffee text-white px-8 md:px-16 lg:px-24 pt-20 pb-12;
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12;
+    }
+
+    .footer-brand {
+        @apply flex flex-col gap-6 lg:pr-8;
+    }
+
+    .footer-logo {
+        @apply h-20 w-auto object-contain;
+        filter: brightness(0) invert(1);
+    }
+
+    .footer-brand-desc {
+        @apply text-white/70 text-base leading-relaxed;
+    }
+
+    .footer-col {
+        @apply flex flex-col gap-5;
+    }
+
+    .footer-col-heading {
+        @apply text-white font-semibold uppercase tracking-[0.18em] text-sm mb-2;
+    }
+
+    .footer-links-list {
+        @apply flex flex-col gap-3;
+    }
+
+    .footer-link {
+        @apply text-white/70 text-base hover:text-white transition-colors duration-200 w-fit;
+    }
+
+    .footer-contact-list {
+        @apply flex flex-col gap-4;
+    }
+
+    .footer-contact-item {
+        @apply flex items-start gap-3 text-white/70 text-base leading-snug;
+    }
+
+    .footer-contact-icon {
+        @apply text-white/90 mt-0.5 flex-shrink-0;
+        font-size: 1.2rem;
+    }
+
+    .footer-socials {
+        @apply bg-brand-coffee flex items-center justify-center gap-5 pb-10;
+    }
+
+    .footer-social-btn {
+        @apply flex items-center justify-center rounded-full border border-white/30 text-white hover:bg-white hover:text-brand-coffee transition-all duration-300;
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
+
+    .footer-bottom {
+        @apply bg-brand-dark text-white/60 text-sm text-center py-5;
+    }
+
+    .map-container {
+        @apply w-full overflow-hidden;
+        height: 450px;
+    }
+
+    .map-container iframe {
+        @apply w-full h-full;
+    }
+
+    /* ── PRODUCT PAGE ── */
+    .product-swiper {
+        width: 100%;
+        overflow: hidden !important;
+    }
+
+    .product-swiper .swiper-wrapper {
+        align-items: center;
+    }
+
+    .product-swiper .swiper-button-next,
+    .product-swiper .swiper-button-prev {
+        color: white !important;
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50%;
+        top: 60% !important;
+        transform: translateY(-50%) !important;
+    }
+
+    .product-swiper .swiper-button-next {
+        right: 8px !important;
+    }
+
+    .product-swiper .swiper-button-prev {
+        left: 8px !important;
+    }
+
+    .product-swiper .swiper-button-next::after,
+    .product-swiper .swiper-button-prev::after {
+        font-size: 14px !important;
+        font-weight: 800 !important;
+    }
+
+    .product-swiper .swiper-pagination {
+        bottom: 12px !important;
+    }
+
+    .product-swiper .swiper-pagination-bullet {
+        background: #fff !important;
+        opacity: 0.6;
+        width: 8px;
+        height: 8px;
+    }
+
+    .product-swiper .swiper-pagination-bullet-active {
+        opacity: 1;
+        background: #fff !important;
+    }
+
+}
