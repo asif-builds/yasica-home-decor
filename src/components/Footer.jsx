@@ -1,6 +1,7 @@
 import logo from "../assets/logo.svg";
 import { FaGoogle, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { MdPhone, MdEmail, MdLocationOn } from "react-icons/md";
+import { Link } from "react-router-dom";
 import { links, products } from "../data/Data";
 
 export const Footer = () => {
@@ -38,9 +39,12 @@ export const Footer = () => {
           <ul className="footer-links-list">
             {products.map((product) => (
               <li key={product}>
-                <a href="#" className="footer-link">
+                <Link
+                  to={`/product/${product.toLowerCase().replace(/\s+/g, "-")}`}
+                  className="footer-link"
+                >
                   {product}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -7,12 +7,9 @@ export const Hero = () => {
       <div className="hero-overlay"></div>
 
       <div className="hero-content">
-        <p className="font-ballet text-white text-5xl">
-          Welcome To Yasica Home Decor
-        </p>
-        <h1 className="font-ballet text-white text-5xl md:text-7xl leading-tight">
-          We Craft Comfort, Like A Mother.
-        </h1>
+        <p className="hero-subtitle">Welcome To Yasica Home Decor</p>
+
+        <h1 className="hero-title">We Craft Comfort, Like A Mother.</h1>
 
         <button className="hero-btn">Request Appointment</button>
       </div>
