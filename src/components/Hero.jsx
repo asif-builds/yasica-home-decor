@@ -1,6 +1,9 @@
 import hero from "../assets/hero.webp";
+import { useNavigate } from "react-router-dom";
 
 export const Hero = () => {
+  const navigate = useNavigate(); // ✅ MOVE INSIDE
+
   return (
     <section className="hero">
       <img src={hero} alt="Hero" className="hero-img" />
@@ -11,7 +14,12 @@ export const Hero = () => {
 
         <h1 className="hero-title">We Craft Comfort, Like A Mother.</h1>
 
-        <button className="hero-btn">Request Appointment</button>
+        <button
+          className="hero-btn"
+          onClick={() => navigate("/book?category=general")}
+        >
+          Request Appointment
+        </button>
       </div>
     </section>
   );

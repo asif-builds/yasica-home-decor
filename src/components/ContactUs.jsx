@@ -33,7 +33,7 @@ export const ContactUs = () => {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/ajax/fisaansari503@gmail.com",
+        "https://formsubmit.co/ajax/yasicahomedecor@gmail.com",
         {
           method: "POST",
           headers: {

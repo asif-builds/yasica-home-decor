@@ -1,15 +1,39 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { ProductPage } from "./pages/ProductPage";
+import { BookingPage } from "./pages/BookingPage";
+import { WhatsAppFloat } from "./components/WhatsAppFloat";
+
+import { useEffect } from "react";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname]);
+  return null;
+}
 
 function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
+  useEffect(() => {
+    window.onbeforeunload = () => {
+      window.scrollTo(0, 0);
+    };
+  }, []);
 
-      {/* Dynamic product page */}
-      <Route path="/product/:slug" element={<ProductPage />} />
-    </Routes>
+  return (
+    <>
+      <ScrollToTop />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/book" element={<BookingPage />} />
+      </Routes>
+
+      <WhatsAppFloat />
+    </>
   );
 }
 

@@ -23,13 +23,17 @@ export const Footer = () => {
         <div className="footer-col">
           <h3 className="footer-col-heading">Useful Links</h3>
           <ul className="footer-links-list">
-            {links.map((link) => (
-              <li key={link}>
-                <a href="#" className="footer-link">
-                  {link}
-                </a>
-              </li>
-            ))}
+            {links.map((link) => {
+              const id = link.toLowerCase().replace(/\s+/g, "-");
+
+              return (
+                <li key={link}>
+                  <a href={`/#${id}`} className="footer-link">
+                    {link}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -56,17 +60,36 @@ export const Footer = () => {
           <ul className="footer-contact-list">
             <li className="footer-contact-item">
               <MdPhone className="footer-contact-icon" />
-              <span>8910 978 324</span>
+              <a
+                href="https://wa.me/918910978324"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                8910 978 324
+              </a>
             </li>
+
             <li className="footer-contact-item">
               <MdEmail className="footer-contact-icon" />
-              <span>yasicahomedecor@gmail.com</span>
+              <a
+                href="mailto:yasicahomedecor@gmail.com"
+                className="footer-link"
+              >
+                yasicahomedecor@gmail.com
+              </a>
             </li>
+
             <li className="footer-contact-item">
               <MdLocationOn className="footer-contact-icon" />
-              <span>
-                6, Italgacha Rd, Motilal Colony, Rajbari, Dum Dum, Kol_79
-              </span>
+              <a
+                href="https://www.google.com/maps?q=6,+Italgacha+Rd,+Dum+Dum,+Kolkata"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+              >
+                6, Italgacha Rd, Dum Dum, Kolkata
+              </a>
             </li>
           </ul>
         </div>
@@ -74,13 +97,31 @@ export const Footer = () => {
 
       {/* Social Icons */}
       <div className="footer-socials">
-        <a href="#" className="footer-social-btn" aria-label="Google">
+        <a
+          href="mailto:yasicahomedecor@gmail.com?subject=Inquiry&body=Hello, I’m interested in your services."
+          className="footer-social-btn"
+          aria-label="Email"
+        >
           <FaGoogle />
         </a>
-        <a href="#" className="footer-social-btn" aria-label="Instagram">
+
+        <a
+          href="https://instagram.com/yasicahomedecorofficial"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-social-btn"
+          aria-label="Instagram"
+        >
           <FaInstagram />
         </a>
-        <a href="#" className="footer-social-btn" aria-label="Facebook">
+
+        <a
+          href="https://www.facebook.com/yasicahomedecorofficial/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-social-btn"
+          aria-label="Facebook"
+        >
           <FaFacebookF />
         </a>
       </div>

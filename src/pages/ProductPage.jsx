@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
@@ -7,6 +7,8 @@ import { MapSection } from "../components/MapSection";
 import { productData } from "../data/Data";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
+import { FadeIn } from "../components/FadeIn";
+
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -15,9 +17,7 @@ export const ProductPage = () => {
   const { slug } = useParams();
   const product = productData[slug];
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]); // runs every time you open a product
+  const navigate = useNavigate();
 
   if (!product) {
     return (
@@ -46,6 +46,12 @@ export const ProductPage = () => {
               <p className="text-[#7a6550] text-lg leading-relaxed">
                 {product.description}
               </p>
+              <button
+                onClick={() => navigate(`/book?category=${slug}`)}
+                className="primary-btn"
+              >
+                Request Appointment
+              </button>
             </div>
 
             {/* RIGHT — Slider */}
@@ -73,8 +79,17 @@ export const ProductPage = () => {
         </div>
       </section>
 
-      <ContactUs />
-      <MapSection />
+      <section id="contact-us" className="bg-brand-light">
+        <FadeIn delay={0.3}>
+          <ContactUs />
+        </FadeIn>
+      </section>
+
+      <section className="bg-brand-light">
+        <FadeIn delay={0.4}>
+          <MapSection />
+        </FadeIn>
+      </section>
       <Footer />
     </>
   );
