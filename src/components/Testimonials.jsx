@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FaGoogle } from "react-icons/fa";
 import { FaStar } from "react-icons/fa";
-import { testimonials } from "../data/data";
+import { testimonials } from "../data/Data.js";
 
 export const Testimonials = () => {
   const [activeIndex, setActiveIndex] = useState(1);
