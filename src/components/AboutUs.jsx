@@ -9,8 +9,10 @@ export const AboutUs = () => {
       {/* How it Works — separate section */}
       <div className="section-how">
         <div className="how-heading">
-          <h3 className="how-title">How it Works?</h3>
-          <p className="how-subtitle">Your dream decor is just a call away</p>
+          <p className="section-eyebrow ">
+            Your dream decor is just a call away
+          </p>
+          <h3 className="section-title">How it Works?</h3>
         </div>
 
         <div className="how-grid">
@@ -28,7 +30,8 @@ export const AboutUs = () => {
       {/* About Us — separate section */}
       <div className="about-container">
         <div className="about-content-wrapper">
-          <h3 className="about-title">About us</h3>
+          <h3 className="section-title mb-5">About us</h3>
+
           <p className="about-description">
             At <span className="aboutUs_span">Yasica Home Decor</span>, we
             believe that every space tells a story one of warmth, elegance, and
@@ -55,11 +58,19 @@ export const AboutUs = () => {
           <img
             src={about1}
             alt="Yasica Interior"
+            width="2000"
+            height="1333"
+            loading="lazy"
+            decoding="async"
             className="about-image about-image-primary"
           />
           <img
             src={about2}
             alt="Yasica Textiles"
+            width="2000"
+            height="2500"
+            loading="lazy"
+            decoding="async"
             className="about-image about-image-secondary"
           />
         </div>

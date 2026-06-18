@@ -1,5 +1,4 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useEffect } from "react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
 import { ContactUs } from "../components/ContactUs";
@@ -31,53 +30,56 @@ export const ProductPage = () => {
     <>
       <Navbar />
 
-      <section className="min-h-screen bg-[#f0e8dc] flex items-center pt-28 pb-20">
-        <div className="w-full max-w-6xl mx-auto px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            {/* LEFT — Text */}
-            <div className="flex flex-col gap-6 min-w-0 w-full">
-              <h1
-                className="text-5xl font-semibold text-[#2c2118] leading-tight"
-                style={{ fontFamily: '"Playfair Display", serif' }}
-              >
-                {product.title}
-              </h1>
-              <div className="w-12 h-[2px] bg-[#a08060]" />
-              <p className="text-[#7a6550] text-lg leading-relaxed">
-                {product.description}
-              </p>
-              <button
-                onClick={() => navigate(`/book?category=${slug}`)}
-                className="primary-btn"
-              >
-                Request Appointment
-              </button>
-            </div>
+      <FadeIn>
+        <section className="product-page">
+          <div className="product-container">
+            <div className="product-grid">
+              {/* LEFT — Text */}
+              <div className="product-content">
+                <h1 className="section-title">{product.title}</h1>
 
-            {/* RIGHT — Slider */}
-            <div className="min-w-0 w-full rounded-2xl overflow-hidden shadow-lg relative">
-              <Swiper
-                modules={[Navigation, Pagination]}
-                navigation
-                pagination={{ clickable: true }}
-                spaceBetween={0}
-                slidesPerView={1}
-                className="product-swiper"
-              >
-                {product.images.map((img, index) => (
-                  <SwiperSlide key={index}>
-                    <img
-                      src={img}
-                      alt={`${product.title} view ${index + 1}`}
-                      className="w-full h-[420px] object-cover"
-                    />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
+                <div className="product-divider" />
+
+                <p className="product-description">{product.description}</p>
+
+                <button
+                  onClick={() => navigate(`/book?category=${slug}`)}
+                  className="primary-btn"
+                >
+                  Request Appointment
+                </button>
+              </div>
+
+              {/* RIGHT — Slider */}
+              <div className="product-slider-wrapper">
+                <Swiper
+                  modules={[Navigation, Pagination]}
+                  navigation
+                  pagination={{ clickable: true }}
+                  spaceBetween={0}
+                  slidesPerView={1}
+                  className="product-swiper"
+                >
+                  {product.images.map((img, index) => (
+                    <SwiperSlide key={index}>
+                      <img
+                        src={img}
+                        alt={`${product.title} view ${index + 1}`}
+                        width="800"
+                        height="420"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        decoding="async"
+                        className="product-slide-image"
+                      />
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeIn>
 
       <section id="contact-us" className="bg-brand-light">
         <FadeIn delay={0.3}>
@@ -90,7 +92,10 @@ export const ProductPage = () => {
           <MapSection />
         </FadeIn>
       </section>
-      <Footer />
+
+      <FadeIn delay={0.5}>
+        <Footer />
+      </FadeIn>
     </>
   );
 };

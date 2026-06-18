@@ -1,32 +1,29 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 export const ProductCard = ({ productName, Image, slug }) => {
-  const navigate = useNavigate();
-
-  const handleClick = () => {
-    navigate(`/product/${slug}`);
-  };
-
   return (
-    <div className="product-card" onClick={handleClick}>
-      <img src={Image} alt={productName} className="product-card-img" />
+    <Link
+      to={`/product/${slug}`}
+      className="product-card"
+      aria-label={`View ${productName} details`}
+    >
+      <img
+        src={Image}
+        alt={productName}
+        width="800"
+        height="533"
+        loading="lazy"
+        decoding="async"
+        className="product-card-img"
+      />
 
       <div className="product-card-overlay">
         <div className="product-card-border">
           <h3 className="product-card-title">{productName}</h3>
 
-          {/* keep button look exactly same */}
-          <button
-            className="product-card-btn"
-            onClick={(e) => {
-              e.stopPropagation(); // prevent double trigger
-              handleClick();
-            }}
-          >
-            Details
-          </button>
+          <span className="product-card-btn">Details</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };

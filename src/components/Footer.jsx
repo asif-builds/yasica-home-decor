@@ -5,12 +5,21 @@ import { Link } from "react-router-dom";
 import { links, products } from "../data/Data";
 
 export const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer>
       <div className="footer-main">
         {/* Brand Column */}
         <div className="footer-brand">
-          <img src={logo} alt="Yasica Home Decor" className="footer-logo" />
+          <img
+            src={logo}
+            alt="Yasica Home Decor"
+            width="240"
+            height="80"
+            loading="lazy"
+            className="footer-logo"
+          />
           <p className="footer-brand-desc">
             Yasica Home Decor brings elegance and comfort with premium
             furnishings. Based in Kolkata, we source the finest textiles from
@@ -128,7 +137,7 @@ export const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="footer-bottom">
-        <p>Copyright &copy; 2025 Yasica Home Decor.</p>
+        <p>Copyright &copy; {currentYear} Yasica Home Decor.</p>
       </div>
     </footer>
   );

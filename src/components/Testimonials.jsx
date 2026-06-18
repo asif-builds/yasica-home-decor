@@ -1,79 +1,105 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import { testimonials } from "../data/Data";
+import { useState } from "react";
+import { FaGoogle } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
+import { testimonials } from "../data/data";
 
 export const Testimonials = () => {
+  const [activeIndex, setActiveIndex] = useState(1);
+
+  const getVisible = () => {
+    const len = testimonials.length;
+    return [
+      testimonials[(activeIndex - 1 + len) % len],
+      testimonials[activeIndex],
+      testimonials[(activeIndex + 1) % len],
+    ];
+  };
+
+  const visible = getVisible();
+
   return (
-    <section className="testimonial-section">
-      <button className="slider-arrow prev-btn left-4 md:left-8">‹</button>
-      <button className="slider-arrow next-btn right-4 md:right-8">›</button>
+    <section className="testi-section">
+      <div className="testi-container">
+        <p className="section-eyebrow">WHAT OUR CLIENTS SAY</p>
+        <h2 className="section-title testi-title">
+          Trusted by Homes Across India
+        </h2>
 
-      <Swiper
-        modules={[Navigation, Pagination]}
-        navigation={{
-          nextEl: ".next-btn",
-          prevEl: ".prev-btn",
-        }}
-        pagination={{
-          clickable: true,
-          el: ".swiper-pagination-custom",
-        }}
-        loop={true}
-      >
-        {testimonials.map((item) => (
-          <SwiperSlide key={item.number}>
-            <div className="testimonial-container">
-              {/* Image — full width wrapper forces centering */}
-              <div
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="testimonial-image"
-                />
-              </div>
+        <div className="testi-track">
+          <button
+            className="testi-arrow"
+            onClick={() =>
+              setActiveIndex(
+                (i) => (i - 1 + testimonials.length) % testimonials.length,
+              )
+            }
+            aria-label="Previous"
+          >
+            &lt;
+          </button>
 
-              <div className="testimonial-content">
-                <h2 className="about-title mb-6 md:mb-10">
-                  Customer Testimonial
-                </h2>
-
-                <div className="relative">
-                  <span className="testimonial-quote-icon -left-10 -top-6">
-                    "
-                  </span>
-                  <p className="testimonial-text">{item.review}</p>
-                  <span className="testimonial-quote-icon -bottom-10 right-0">
-                    "
-                  </span>
+          {visible.map((t, i) => (
+            <div
+              key={t.number + t.name}
+              className={`testi-card ${i === 1 ? "testi-card--active" : "testi-card--side"}`}
+              onClick={() => {
+                if (i === 0)
+                  setActiveIndex(
+                    (idx) =>
+                      (idx - 1 + testimonials.length) % testimonials.length,
+                  );
+                if (i === 2)
+                  setActiveIndex((idx) => (idx + 1) % testimonials.length);
+              }}
+            >
+              <div className="testi-card-inner">
+                <div className="testi-google">
+                  <FaGoogle className="testi-google-icon" />
+                  <span>Google Review</span>
                 </div>
 
-                <p className="testimonial-author">
-                  — {item.name || item.title}
-                </p>
+                <div className="testi-stars">
+                  {Array.from({ length: t.rating }).map((_, si) => (
+                    <FaStar key={si} className="testi-star" />
+                  ))}
+                </div>
+
+                <p className="testi-review">"{t.review}"</p>
+
+                <span className="testi-name">— {t.name}</span>
               </div>
             </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
+          ))}
 
-      {/* Dots — mobile only */}
-      <div
-        className="swiper-pagination-custom md:hidden"
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          gap: "8px",
-          marginTop: "24px",
-        }}
-      />
+          <button
+            className="testi-arrow"
+            onClick={() => setActiveIndex((i) => (i + 1) % testimonials.length)}
+            aria-label="Next"
+          >
+            &gt;
+          </button>
+        </div>
+
+        <div className="testi-dots">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              className={`testi-dot ${i === activeIndex ? "testi-dot--active" : ""}`}
+              onClick={() => setActiveIndex(i)}
+              aria-label={`Go to testimonial ${i + 1}`}
+            />
+          ))}
+        </div>
+
+        <a
+          href="https://www.google.com/search?q=yasica+kolkata+store&sca_esv=69714617a512e5ac&rlz=1C1RXQR_enIN1124IN1124&sxsrf=ANbL-n5a1gcemyVFlmrnpd5bfHOlpwd9cg%3A1781514520366&ei=GMEvaqvqFavLseMP4LTliAY&biw=2560&bih=1317&oq=yasica+kolkatra&gs_lp=Egxnd3Mtd2l6LXNlcnAiD3lhc2ljYSBrb2xrYXRyYSoCCAEyBxAhGAoYoAEyBxAhGAoYoAEyBxAhGAoYoAEyBxAhGAoYoAFIoiZQkA9Y5hZwAngBkAEAmAGkAaABpAiqAQMwLji4AQHIAQD4AQGYAgqgAtUIwgIKEAAYRxjWBBiwA8ICDhAAGOQCGNYEGLAD2AEBwgIaEC4Y3AYYuAYY2gYY2AIY5QQYyAMYsAPYAQHCAgcQABiABBgNwgIHEC4YgAQYDcICBhAAGB4YDcICCBAAGAUYHhgNmAMA4gMFEgExIECIBgGQBg-6BgYIARABGAmSBwMyLjigB_ossgcDMC44uAfMCMIHBTAuNS41yAcbgAgB&sclient=gws-wiz-serp#lrd=0x39f89f1eda16f4e5:0x58fa14d0aed3c58e,1,,,,"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="testi-more-btn"
+        >
+          View More Reviews
+        </a>
+      </div>
     </section>
   );
 };

@@ -51,7 +51,7 @@ export const ContactUs = () => {
         const res = await response.json();
         handleResponse(response.status, res.message);
       }
-    } catch (error) {
+    } catch {
       handleResponse(500, "Oops! Something went wrong. ❌");
     }
   };
@@ -61,16 +61,31 @@ export const ContactUs = () => {
       <div className="contact-wrapper">
         {/* Image */}
         <div className="contact-image-container">
-          <img src={contactUs} alt="Interior decor" className="contact-img" />
+          <img
+            src={contactUs}
+            alt="Interior decor"
+            width="2000"
+            height="1333"
+            loading="lazy"
+            decoding="async"
+            className="contact-img"
+          />
         </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="contact-form-card">
-          <h2 className="contact-title">Contact Us</h2>
+          <h2 className="section-title ">Contact Us</h2>
 
           {/* FormSubmit Configuration */}
-          <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_template" value="table" />
+          <input
+            type="text"
+            name="_honey"
+            tabIndex="-1"
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ display: "none" }}
+          />
 
           <div className="flex flex-col gap-8">
             <input

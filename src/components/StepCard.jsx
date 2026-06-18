@@ -1,7 +1,15 @@
 export const StepCard = ({ number, title, image, text }) => {
   return (
     <div className="step-card">
-      <img src={image} alt={title} className="step-img" />
+      <img
+        src={image}
+        alt={title}
+        width="800"
+        height="436"
+        loading="lazy"
+        decoding="async"
+        className="step-img"
+      />
       <div className="step-content">
         {/* The Number */}
         <span className="step-number">{number}</span>

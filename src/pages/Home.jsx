@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Navbar } from "../components/Navbar";
 import { Hero } from "../components/Hero";
 import { AboutUs } from "../components/AboutUs";
@@ -7,8 +9,23 @@ import { Testimonials } from "../components/Testimonials";
 import { ContactUs } from "../components/ContactUs";
 import { MapSection } from "../components/MapSection";
 import { FadeIn } from "../components/FadeIn";
+import { ValuesSection } from "../components/ValuesSection";
 
 export const Home = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const sectionId = location.state?.scrollTo;
+
+    if (!sectionId) return;
+
+    document.getElementById(sectionId)?.scrollIntoView({
+      behavior: "smooth",
+    });
+    navigate("/", { replace: true, state: null });
+  }, [location.state, navigate]);
+
   return (
     <div>
       <Navbar />
@@ -26,6 +43,11 @@ export const Home = () => {
       <section id="products" className="bg-brand-cream">
         <FadeIn delay={0.1}>
           <ProductsSection />
+        </FadeIn>
+      </section>
+      <section id="ValuesSection" className="bg-brand-cream">
+        <FadeIn delay={0.2}>
+          <ValuesSection />
         </FadeIn>
       </section>
 

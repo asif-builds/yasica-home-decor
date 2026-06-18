@@ -2,7 +2,9 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { ProductPage } from "./pages/ProductPage";
 import { BookingPage } from "./pages/BookingPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { WhatsAppFloat } from "./components/WhatsAppFloat";
+import { Gallery } from "./pages/Gallery";
 
 import { useEffect } from "react";
 
@@ -29,7 +31,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/gallery" element={<Gallery />} />
         <Route path="/book" element={<BookingPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
       <WhatsAppFloat />

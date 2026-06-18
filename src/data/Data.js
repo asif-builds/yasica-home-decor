@@ -1,8 +1,8 @@
 // ---how it works data images----
-import appointment from "../assets/appointment.jpeg";
-import designNbudget from "../assets/designNbudget.jpeg";
-import homeVisit from "../assets/homeVisit.jpeg";
-import installation from "../assets/installation.jpeg";
+import appointment from "../assets/appointment.webp";
+import designNbudget from "../assets/designNbudget.webp";
+import homeVisit from "../assets/homeVisit.webp";
+import installation from "../assets/installation.webp";
 
 // ---products data images----
 import curtains from "../assets/curtains.webp";
@@ -17,12 +17,51 @@ import testimonial1 from "../assets/testimonial1.webp";
 import testimonial2 from "../assets/testimonial2.webp";
 import testimonial3 from "../assets/testimonial3.webp";
 
+import gallery1 from "../assets/gallery1 (1).jpg";
+import gallery2 from "../assets/gallery1 (2).jpg";
+import gallery3 from "../assets/gallery1 (3).jpg";
+import gallery4 from "../assets/gallery1 (4).jpg";
+import gallery5 from "../assets/gallery1 (5).jpg";
+import gallery6 from "../assets/gallery1 (6).jpg";
+import gallery7 from "../assets/gallery1 (7).jpg";
+import gallery8 from "../assets/gallery1 (8).jpg";
+import gallery9 from "../assets/gallery1 (9).jpg";
+import gallery10 from "../assets/gallery1 (10).jpg";
+import gallery11 from "../assets/gallery1 (11).jpg";
+import gallery12 from "../assets/gallery1 (12).jpg";
+import gallery13 from "../assets/gallery1 (13).jpg";
+import gallery14 from "../assets/gallery1 (14).jpg";
+import gallery15 from "../assets/gallery1 (15).jpg";
+import gallery16 from "../assets/gallery1 (16).jpg";
+
+/* -------- gallery images -------- */
+
+export const galleryImages = [
+  { src: gallery1, title: "Living Room Curtains", category: "curtains" },
+  { src: gallery2, title: "Bedroom Drapes", category: "curtains" },
+  { src: gallery3, title: "Wooden Blinds", category: "blinds" },
+  { src: gallery4, title: "Roller Blinds", category: "blinds" },
+  { src: gallery5, title: "Sofa Upholstery", category: "upholstery" },
+  { src: gallery6, title: "Chair Fabric", category: "upholstery" },
+  { src: gallery7, title: "Floral Wallpaper", category: "wallpapers" },
+  { src: gallery8, title: "Textured Wallpaper", category: "wallpapers" },
+  { src: gallery9, title: "Hardwood Flooring", category: "floorings" },
+  { src: gallery10, title: "Marble Flooring", category: "floorings" },
+  { src: gallery11, title: "Spring Mattress", category: "mattresses" },
+  { src: gallery12, title: "Memory Foam", category: "mattresses" },
+  { src: gallery13, title: "Sheer Curtains", category: "curtains" },
+  { src: gallery14, title: "Roman Blinds", category: "blinds" },
+  { src: gallery15, title: "Velvet Upholstery", category: "upholstery" },
+  { src: gallery16, title: "Luxury Mattress", category: "mattresses" },
+];
+
 // ---navbar links----
 export const links = [
   "Home",
   "About Us",
   "Products",
   "Testimonials",
+  "Gallery",
   "Contact Us",
 ];
 
@@ -73,26 +112,44 @@ export const cards = [
 export const testimonials = [
   {
     number: "1",
-    name: " Puja",
+    name: "Sayani",
     image: testimonial1,
+    rating: 5,
     review:
-      "Absolutely love what I ordered from Yasica! The ceramic vase set looks even better in person than in the photos — the finish is smooth and the colors are so rich. Delivery was quick and everything was packed really carefully. Will definitely be ordering again for our living room refresh!",
+      "We live in the UK and ordered a sofa for our new home in India as a gift for my parents. Neha handled every detail with incredible professionalism and care, making us feel like family rather than customers. The service felt truly corporate-level — seamless, transparent, and stress-free. Yasica Home Decor has set a new standard for customer service. Highly recommended!",
   },
   {
     number: "2",
-    title: "Nabanita",
+    name: "Aditi",
     image: testimonial2,
+    rating: 5,
     review:
-      "Picked up a set of wall art frames and a macramé piece for our bedroom. The quality is genuinely good for the price point — sturdy frames and lovely texture on the macramé. Minus one star only because one of the frames had a minor scratch, but customer support responded quickly and sorted it out without any fuss. Good experience overall.",
+      "It was a wonderful experience with Yasica Home Decor. The curtains delivery was apt and gave a wonderful touch to my home interiors. Also Neha who's owner is also a very sweet person, felt good choosing them.",
   },
   {
     number: "3",
-    title: "Amit",
+    name: "subhasree",
     image: testimonial3,
+    rating: 5,
     review:
-      "Yasica has such a wonderful eye for design. I bought a set of terracotta candle holders and a woven table runner for a housewarming gift and my friend was completely obsessed. The aesthetic is modern yet warm — it doesn't look cheap at all. The packaging was also beautiful, which made it feel extra special as a gift. Highly recommend!",
+      "Recently purchased few curtains, pillow covers and sofa cushion from Yasica and I had a really nice experience. They provided me with good variety and good quality products. I am more than happy with my purchase !",
   },
-  ,
+  {
+    number: "5",
+    name: "Ankita",
+    image: testimonial3,
+    rating: 5,
+    review:
+      "Such a hidden gem for home decor. I got channel curtains and the quality is premium. Their service is top notch. They delivered my products in the said time. Would definitely recommend this store.",
+  },
+  {
+    number: "5",
+    name: "Debjyoti",
+    image: testimonial3,
+    rating: 5,
+    review:
+      "Really nice experience to get the curtains of our home done by them..they were very well behaved, had lot of varieties in stock, very helpful in choosing the perfect curtains for home and ultimately delivered a fabulous finish..I will recommend their name for everyone choosing a well decorated home and wish Yasica Home Decor all the best.",
+  },
 ];
 
 // ---footer data----
@@ -102,7 +159,7 @@ export const products = [
   "Blinds",
   "Upholstery",
   "Wallpapers",
-  "Flooring",
+  "Floorings",
   "Mattresses",
 ];
 
