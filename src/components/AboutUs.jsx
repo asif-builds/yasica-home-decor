@@ -1,7 +1,7 @@
 import { StepCard } from "./StepCard";
-import about1 from "../assets/about1.webp";
-import about2 from "../assets/about2.webp";
-import { steps } from "../data/Data";
+import about1 from "../assets/Home/about1.webp";
+import about2 from "../assets/Home/about2.webp";
+import { steps } from "../data/steps.js";
 
 export const AboutUs = () => {
   return (
@@ -19,9 +19,29 @@ export const AboutUs = () => {
           {steps.map((step, index) => (
             <div
               key={step.number}
-              className={index % 2 !== 0 ? "md:mt-24 mobile-no-mt" : ""}
+              className={`how-item ${
+                index === 1 || index === 3 ? "how-item-offset" : ""
+              }`}
             >
-              <StepCard {...step} />
+              <img
+                src={step.image}
+                alt={step.title}
+                className="step-img"
+                width="800"
+                height="800"
+              />
+
+              <div className="step-content">
+                <span className="step-number">{step.number}</span>
+
+                <div className="step-text-group">
+                  <h4 className="step-title">{step.title}</h4>
+
+                  <p className="step-text">
+                    Your vision, our expertise lets start with a chat.
+                  </p>
+                </div>
+              </div>
             </div>
           ))}
         </div>

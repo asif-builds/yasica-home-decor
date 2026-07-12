@@ -1,5 +1,5 @@
 import { useState } from "react";
-import contactUs from "../assets/contactUs.webp";
+import contactUs from "../assets/Home/contactUs.webp";
 
 export const ContactUs = () => {
   const [status, setStatus] = useState({

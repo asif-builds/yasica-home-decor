@@ -2,7 +2,8 @@ import logo from "../assets/logo.svg";
 import { FaGoogle, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { MdPhone, MdEmail, MdLocationOn } from "react-icons/md";
 import { Link } from "react-router-dom";
-import { links, products } from "../data/Data";
+import { links } from "../data/navbar.js";
+import { products } from "../data/footer.js";
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -107,7 +108,7 @@ export const Footer = () => {
       {/* Social Icons */}
       <div className="footer-socials">
         <a
-          href="mailto:yasicahomedecor@gmail.com?subject=Inquiry&body=Hello, I’m interested in your services."
+          href="https://share.google/ZbMCWqulN1F3jrudh"
           className="footer-social-btn"
           aria-label="Email"
         >

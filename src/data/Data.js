@@ -1,215 +1,795 @@
-// ---how it works data images----
-import appointment from "../assets/appointment.webp";
-import designNbudget from "../assets/designNbudget.webp";
-import homeVisit from "../assets/homeVisit.webp";
-import installation from "../assets/installation.webp";
+// Curtains
+import curtains01 from "../assets/Productsliders/Curtains/curtains01.webp";
+import curtains02 from "../assets/Productsliders/Curtains/curtains02.webp";
+import curtains03 from "../assets/Productsliders/Curtains/curtains03.webp";
+import curtains04 from "../assets/Productsliders/Curtains/curtains04.webp";
+import curtains05 from "../assets/Productsliders/Curtains/curtains05.webp";
 
-// ---products data images----
-import curtains from "../assets/curtains.webp";
-import blinds from "../assets/blinds.webp";
-import flooring from "../assets/flooring.webp";
-import mattresses from "../assets/mattresses.webp";
-import upholstery from "../assets/upholstery.webp";
-import wallpapers from "../assets/wallapapers.webp";
+// Blinds
+import blinds01 from "../assets/Productsliders/Blinds/blinds01.webp";
+import blinds02 from "../assets/Productsliders/Blinds/blinds02.webp";
+import blinds03 from "../assets/Productsliders/Blinds/blinds03.webp";
+import blinds04 from "../assets/Productsliders/Blinds/blinds04.webp";
+import blinds05 from "../assets/Productsliders/Blinds/blinds05.webp";
 
-// ---testimonial images----
-import testimonial1 from "../assets/testimonial1.webp";
-import testimonial2 from "../assets/testimonial2.webp";
-import testimonial3 from "../assets/testimonial3.webp";
+// Upholstery
+import upholstery01 from "../assets/Productsliders/Upholstery/upholstery01.webp";
+import upholstery02 from "../assets/Productsliders/Upholstery/upholstery02.webp";
+import upholstery03 from "../assets/Productsliders/Upholstery/upholstery03.webp";
+import upholstery04 from "../assets/Productsliders/Upholstery/upholstery04.webp";
+import upholstery05 from "../assets/Productsliders/Upholstery/upholstery05.webp";
 
-import gallery1 from "../assets/gallery1 (1).jpg";
-import gallery2 from "../assets/gallery1 (2).jpg";
-import gallery3 from "../assets/gallery1 (3).jpg";
-import gallery4 from "../assets/gallery1 (4).jpg";
-import gallery5 from "../assets/gallery1 (5).jpg";
-import gallery6 from "../assets/gallery1 (6).jpg";
-import gallery7 from "../assets/gallery1 (7).jpg";
-import gallery8 from "../assets/gallery1 (8).jpg";
-import gallery9 from "../assets/gallery1 (9).jpg";
-import gallery10 from "../assets/gallery1 (10).jpg";
-import gallery11 from "../assets/gallery1 (11).jpg";
-import gallery12 from "../assets/gallery1 (12).jpg";
-import gallery13 from "../assets/gallery1 (13).jpg";
-import gallery14 from "../assets/gallery1 (14).jpg";
-import gallery15 from "../assets/gallery1 (15).jpg";
-import gallery16 from "../assets/gallery1 (16).jpg";
+// Wallpapers
+import wallpaper01 from "../assets/Productsliders/Wallpapers/wallpaper01.webp";
+import wallpaper02 from "../assets/Productsliders/Wallpapers/wallpaper02.webp";
+import wallpaper03 from "../assets/Productsliders/Wallpapers/wallpaper03.webp";
+import wallpaper04 from "../assets/Productsliders/Wallpapers/wallpaper04.webp";
+import wallpaper05 from "../assets/Productsliders/Wallpapers/wallpaper05.webp";
 
-/* -------- gallery images -------- */
+// Floorings
+import flooring01 from "../assets/Productsliders/Floorings/flooring01.webp";
+import flooring02 from "../assets/Productsliders/Floorings/flooring02.webp";
+import flooring03 from "../assets/Productsliders/Floorings/flooring03.webp";
+import flooring04 from "../assets/Productsliders/Floorings/flooring04.webp";
+import flooring05 from "../assets/Productsliders/Floorings/flooring05.webp";
+import flooring06 from "../assets/Productsliders/Floorings/flooring06.webp";
 
-export const galleryImages = [
-  { src: gallery1, title: "Living Room Curtains", category: "curtains" },
-  { src: gallery2, title: "Bedroom Drapes", category: "curtains" },
-  { src: gallery3, title: "Wooden Blinds", category: "blinds" },
-  { src: gallery4, title: "Roller Blinds", category: "blinds" },
-  { src: gallery5, title: "Sofa Upholstery", category: "upholstery" },
-  { src: gallery6, title: "Chair Fabric", category: "upholstery" },
-  { src: gallery7, title: "Floral Wallpaper", category: "wallpapers" },
-  { src: gallery8, title: "Textured Wallpaper", category: "wallpapers" },
-  { src: gallery9, title: "Hardwood Flooring", category: "floorings" },
-  { src: gallery10, title: "Marble Flooring", category: "floorings" },
-  { src: gallery11, title: "Spring Mattress", category: "mattresses" },
-  { src: gallery12, title: "Memory Foam", category: "mattresses" },
-  { src: gallery13, title: "Sheer Curtains", category: "curtains" },
-  { src: gallery14, title: "Roman Blinds", category: "blinds" },
-  { src: gallery15, title: "Velvet Upholstery", category: "upholstery" },
-  { src: gallery16, title: "Luxury Mattress", category: "mattresses" },
-];
+// Mattresses
+import mattress01 from "../assets/Productsliders/Mattresses/mattresses01.webp";
+import mattress02 from "../assets/Productsliders/Mattresses/mattresses02.webp";
+import mattress03 from "../assets/Productsliders/Mattresses/mattresses03.webp";
+import mattress04 from "../assets/Productsliders/Mattresses/mattresses04.webp";
+import mattress05 from "../assets/Productsliders/Mattresses/mattresses05.webp";
 
-// ---navbar links----
-export const links = [
-  "Home",
-  "About Us",
-  "Products",
-  "Testimonials",
-  "Gallery",
-  "Contact Us",
-];
+// ---productData----
 
-// ---how it works data----
-export const steps = [
-  { number: "1", title: "Appointment", image: appointment },
-  { number: "2", title: "Home Visit", image: homeVisit },
-  { number: "3", title: "Design & Budget", image: designNbudget },
-  { number: "4", title: "Installation", image: installation },
-];
-
-// ---products data----
-export const cards = [
-  {
-    productName: "Curtains",
-    slug: "curtains",
-    Image: curtains,
-  },
-  {
-    productName: "Blinds",
-    slug: "blinds",
-    Image: blinds,
-  },
-  {
-    productName: "Upholstery",
-    slug: "upholstery",
-    Image: upholstery,
-  },
-  {
-    productName: "Wallpapers",
-    slug: "wallpapers",
-    Image: wallpapers,
-  },
-  {
-    productName: "Floorings",
-    slug: "floorings",
-    Image: flooring,
-  },
-  {
-    productName: "Mattresses",
-    slug: "mattresses",
-    Image: mattresses,
-  },
-];
-
-// ---testimonials data----
-
-export const testimonials = [
-  {
-    number: "1",
-    name: "Sayani",
-    image: testimonial1,
-    rating: 5,
-    review:
-      "We live in the UK and ordered a sofa for our new home in India as a gift for my parents. Neha handled every detail with incredible professionalism and care, making us feel like family rather than customers. The service felt truly corporate-level — seamless, transparent, and stress-free. Yasica Home Decor has set a new standard for customer service. Highly recommended!",
-  },
-  {
-    number: "2",
-    name: "Aditi",
-    image: testimonial2,
-    rating: 5,
-    review:
-      "It was a wonderful experience with Yasica Home Decor. The curtains delivery was apt and gave a wonderful touch to my home interiors. Also Neha who's owner is also a very sweet person, felt good choosing them.",
-  },
-  {
-    number: "3",
-    name: "subhasree",
-    image: testimonial3,
-    rating: 5,
-    review:
-      "Recently purchased few curtains, pillow covers and sofa cushion from Yasica and I had a really nice experience. They provided me with good variety and good quality products. I am more than happy with my purchase !",
-  },
-  {
-    number: "5",
-    name: "Ankita",
-    image: testimonial3,
-    rating: 5,
-    review:
-      "Such a hidden gem for home decor. I got channel curtains and the quality is premium. Their service is top notch. They delivered my products in the said time. Would definitely recommend this store.",
-  },
-  {
-    number: "5",
-    name: "Debjyoti",
-    image: testimonial3,
-    rating: 5,
-    review:
-      "Really nice experience to get the curtains of our home done by them..they were very well behaved, had lot of varieties in stock, very helpful in choosing the perfect curtains for home and ultimately delivered a fabulous finish..I will recommend their name for everyone choosing a well decorated home and wish Yasica Home Decor all the best.",
-  },
-];
-
-// ---footer data----
-
-export const products = [
-  "Curtains",
-  "Blinds",
-  "Upholstery",
-  "Wallpapers",
-  "Floorings",
-  "Mattresses",
-];
-
-// --- product page data ---
 export const productData = {
   curtains: {
     title: "Curtains",
-    description:
-      "At Yasica Home Decor, we believe that every space tells a story of warmth, elegance, and personal style. Based in the heart of Kolkata, we bring you a carefully curated collection of premium curtains designed to transform your home or workspace into a haven of comfort and sophistication. From sheer fabrics that softly filter natural light to rich, luxurious drapes that add depth and character, our range is crafted to suit every interior style. We source only the finest textiles from India’s renowned hubs like Surat and Mumbai, along with select international designs, ensuring unmatched quality and durability. Each curtain is thoughtfully designed to balance aesthetics with functionality, giving your space a refined and timeless appeal.",
 
-    images: [curtains, curtains, curtains, curtains],
+    description:
+      "At Yasica Home Decor, we believe that every space tells a story of warmth, elegance, and personal style. Discover our premium collection of curtains crafted to bring sophistication, privacy, and comfort into every room.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Sheer Curtains",
+        image: curtains01,
+        description:
+          "Soft translucent fabrics that gently diffuse natural daylight while maintaining an airy, elegant atmosphere.",
+        tags: ["Living Room", "Bedroom", "Balcony"],
+      },
+      {
+        number: 2,
+        title: "Blackout Curtains",
+        image: curtains02,
+        description:
+          "Premium blackout fabrics designed for maximum privacy, light control and better sleep quality.",
+        tags: ["Bedroom", "Office", "Home Theatre"],
+      },
+      {
+        number: 3,
+        title: "Eyelet Curtains",
+        image: curtains03,
+        description:
+          "Modern eyelet curtains with beautiful flowing folds that complement contemporary interiors.",
+        tags: ["Living Room", "Dining", "Office"],
+      },
+      {
+        number: 4,
+        title: "Eyelet Curtains",
+        image: curtains04,
+        description:
+          "Modern eyelet curtains with beautiful flowing folds that complement contemporary interiors.",
+        tags: ["Living Room", "Dining", "Office"],
+      },
+      {
+        number: 5,
+        title: "Eyelet Curtains",
+        image: curtains05,
+        description:
+          "Modern eyelet curtains with beautiful flowing folds that complement contemporary interiors.",
+        tags: ["Living Room", "Dining", "Office"],
+      },
+    ],
+
+    comparison: [
+      {
+        fabric: "Voile / Sheer",
+        bestFor: "Living rooms, balconies",
+        lightControl: "Low",
+        durability: "★★☆☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Velvet (Blackout)",
+        bestFor: "Bedrooms, theatres",
+        lightControl: "Total",
+        durability: "★★★★☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Linen Blend",
+        bestFor: "Any room, modern décor",
+        lightControl: "Medium",
+        durability: "★★★☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Pure Silk / Dupioni",
+        bestFor: "Master bedrooms, luxury",
+        lightControl: "Medium",
+        durability: "★★★☆☆",
+        easyCare: "Specialist",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Cotton / Canvas",
+        bestFor: "Children's rooms, kitchens",
+        lightControl: "Medium",
+        durability: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹",
+      },
+      {
+        fabric: "Jacquard",
+        bestFor: "Formal rooms, dining",
+        lightControl: "Medium",
+        durability: "★★★★☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹",
+      },
+    ],
   },
 
   blinds: {
     title: "Blinds",
-    description:
-      "Modern interiors demand solutions that are both stylish and practical, and our premium blinds deliver exactly that. At Yasica Home Decor, we offer a wide variety of blinds designed to enhance your space while giving you complete control over light and privacy. Whether you prefer sleek roller blinds, elegant Roman styles, or contemporary vertical designs, each option is crafted with precision and attention to detail. Our blinds are made using high-quality materials that ensure durability, smooth operation, and long-lasting performance. With a focus on minimal aesthetics and clean lines, they seamlessly integrate into modern homes and offices, adding a sophisticated touch without overwhelming the space.",
 
-    images: [blinds, blinds, blinds, blinds],
+    description:
+      "Discover stylish blinds that combine privacy, functionality, and modern aesthetics. Our collection is designed to complement contemporary homes and commercial interiors alike.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Roller Blinds",
+        image: blinds01,
+        description:
+          "Minimal and versatile blinds perfect for modern homes with smooth operation and elegant finishes.",
+        tags: ["Bedroom", "Office", "Living Room"],
+      },
+      {
+        number: 2,
+        title: "Roman Blinds",
+        image: blinds02,
+        description:
+          "Soft fabric folds create a luxurious appearance while offering excellent light control.",
+        tags: ["Luxury Homes", "Dining", "Bedroom"],
+      },
+      {
+        number: 3,
+        title: "Vertical Blinds",
+        image: blinds03,
+        description:
+          "An excellent choice for large windows and office interiors with precise light adjustment.",
+        tags: ["Office", "Commercial", "Large Windows"],
+      },
+      {
+        number: 4,
+        title: "Vertical Blinds",
+        image: blinds04,
+        description:
+          "An excellent choice for large windows and office interiors with precise light adjustment.",
+        tags: ["Office", "Commercial", "Large Windows"],
+      },
+      {
+        number: 5,
+        title: "Vertical Blinds",
+        image: blinds05,
+        description:
+          "An excellent choice for large windows and office interiors with precise light adjustment.",
+        tags: ["Office", "Commercial", "Large Windows"],
+      },
+    ],
+
+    comparison: [
+      {
+        fabric: "Roller Blinds",
+        bestFor: "Modern homes, offices, minimal spaces",
+        lightControl: "Medium",
+        durability: "★★★★☆", // Privacy: 4/5
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Roman Blinds",
+        bestFor: "Living rooms, bedrooms, elegant interiors",
+        lightControl: "Medium",
+        durability: "★★★★☆", // Privacy: 4/5
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Zebra Blinds (Day & Night)",
+        bestFor: "Living rooms, workspaces, light flexibility",
+        lightControl: "High",
+        durability: "★★★★★", // Privacy: 5/5
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Vertical Blinds",
+        bestFor: "Large windows, offices, sliding doors",
+        lightControl: "High",
+        durability: "★★★☆☆", // Privacy: 3/5
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Venetian Blinds (Aluminium)",
+        bestFor: "Offices, kitchens, moisture-prone areas",
+        lightControl: "High",
+        durability: "★★★★☆", // Privacy: 4/5
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Venetian Blinds (Wooden)",
+        bestFor: "Living rooms, studies, warm & classic look",
+        lightControl: "Medium",
+        durability: "★★★★☆", // Privacy: 4/5
+        easyCare: "Wipe & care",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Panel Blinds",
+        bestFor: "Wide windows, glass doors, contemporary spaces",
+        lightControl: "Medium",
+        durability: "★★★★☆", // Privacy: 4/5
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Sheer Blinds",
+        bestFor: "Balconies, living rooms, soft light",
+        lightControl: "Low",
+        durability: "★★☆☆☆", // Privacy: 2/5
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Blackout Blinds",
+        bestFor: "Bedrooms, media rooms, complete blackout",
+        lightControl: "Total",
+        durability: "★★★★★", // Privacy: 5/5
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+    ],
   },
 
   upholstery: {
     title: "Upholstery",
-    description:
-      "Give your furniture a new life with our bespoke upholstery services that combine comfort, durability, and design excellence. At Yasica Home Decor, we specialize in transforming old and worn-out furniture into statement pieces that complement your interiors. From luxurious fabrics and rich textures to modern and minimal finishes, we offer a wide range of customization options tailored to your taste. Our skilled craftsmanship ensures every detail is handled with precision, delivering a finish that feels as good as it looks. Whether it’s a sofa, chair, or headboard, our upholstery solutions are designed to elevate both comfort and visual appeal, making your furniture truly stand out.",
 
-    images: [upholstery, upholstery, upholstery, upholstery],
+    description:
+      "Transform your furniture with premium upholstery fabrics that blend durability, comfort, and timeless style. From classic textures to modern finishes, every piece is tailored to elevate your interiors.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Sofa Upholstery",
+        image: upholstery01,
+        description:
+          "Premium upholstery fabrics designed to restore and enhance your sofas with comfort and elegance.",
+        tags: ["Living Room", "Luxury", "Custom"],
+      },
+      {
+        number: 2,
+        title: "Chair Upholstery",
+        image: upholstery02,
+        description:
+          "Refresh dining and accent chairs with beautiful fabrics available in a wide range of colors and textures.",
+        tags: ["Dining", "Office", "Modern"],
+      },
+      {
+        number: 3,
+        title: "Headboard Upholstery",
+        image: upholstery03,
+        description:
+          "Elegant padded headboards crafted with luxurious fabrics to create a sophisticated bedroom.",
+        tags: ["Bedroom", "Luxury", "Hotels"],
+      },
+      {
+        number: 4,
+        title: "Headboard Upholstery",
+        image: upholstery04,
+        description:
+          "Elegant padded headboards crafted with luxurious fabrics to create a sophisticated bedroom.",
+        tags: ["Bedroom", "Luxury", "Hotels"],
+      },
+      {
+        number: 5,
+        title: "Headboard Upholstery",
+        image: upholstery05,
+        description:
+          "Elegant padded headboards crafted with luxurious fabrics to create a sophisticated bedroom.",
+        tags: ["Bedroom", "Luxury", "Hotels"],
+      },
+    ],
+
+    comparison: [
+      {
+        fabric: "PU Leather",
+        bestFor: "Modern sofas, headboards, commercial use",
+        durability: "Very High",
+        comfort: "★★★★★",
+        easyCare: "Wipe & care",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Genuine Leather",
+        bestFor: "Luxury sofas, premium interiors",
+        durability: "Very High",
+        comfort: "★★★★☆",
+        easyCare: "Special care",
+        priceRange: "₹₹₹₹₹",
+      },
+      {
+        fabric: "Velvet",
+        bestFor: "Luxury look, formal living, headboards",
+        durability: "Medium",
+        comfort: "★★★★☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Linen Blend",
+        bestFor: "All-season use, modern interiors",
+        durability: "Medium",
+        comfort: "★★★☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Chenille",
+        bestFor: "Soft, cozy sofas, family spaces",
+        durability: "High",
+        comfort: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Cotton",
+        bestFor: "Casual sofas, everyday use",
+        durability: "Medium",
+        comfort: "★★★☆☆",
+        easyCare: "Easy",
+        priceRange: "₹",
+      },
+      {
+        fabric: "Suede / Microsuede",
+        bestFor: "Soft touch, kids & pets friendly",
+        durability: "High",
+        comfort: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Twill",
+        bestFor: "Durable sofas, high traffic areas",
+        durability: "High",
+        comfort: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Bouclé",
+        bestFor: "Trendy look, statement sofas",
+        durability: "Medium",
+        comfort: "★★★☆☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Jute Blend",
+        bestFor: "Earthy look, accent pieces",
+        durability: "Medium",
+        comfort: "★★★☆☆",
+        easyCare: "Spot clean",
+        priceRange: "₹",
+      },
+    ],
   },
 
   wallpapers: {
     title: "Wallpapers",
-    description:
-      "Redefine your walls with our exclusive collection of designer wallpapers that bring personality and elegance into any space. At Yasica Home Decor, we offer a diverse range of styles—from modern geometric patterns to timeless floral designs and luxurious textured finishes. Each wallpaper is selected to create a striking visual impact while maintaining a sense of harmony within your interiors. Easy to install and built to last, our wallpapers are perfect for both residential and commercial spaces. Whether you want to create a bold feature wall or a subtle backdrop, our collection helps you transform ordinary walls into captivating design elements.",
 
-    images: [wallpapers, wallpapers, wallpapers, wallpapers],
+    description:
+      "Discover designer wallpapers that instantly transform plain walls into elegant statement pieces. From modern minimalism to luxurious textures, our collection suits every interior style.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Textured Wallpaper",
+        image: wallpaper01,
+        description:
+          "Elegant textured finishes that add warmth, depth, and luxury to any living space.",
+        tags: ["Living Room", "Bedroom", "Luxury"],
+      },
+      {
+        number: 2,
+        title: "Floral Wallpaper",
+        image: wallpaper02,
+        description:
+          "Timeless floral patterns inspired by nature to create welcoming and sophisticated interiors.",
+        tags: ["Bedroom", "Dining", "Classic"],
+      },
+      {
+        number: 3,
+        title: "Modern Wallpaper",
+        image: wallpaper03,
+        description:
+          "Minimal geometric and contemporary designs perfect for stylish modern interiors.",
+        tags: ["Office", "Living Room", "Commercial"],
+      },
+      {
+        number: 4,
+        title: "Modern Wallpaper",
+        image: wallpaper04,
+        description:
+          "Minimal geometric and contemporary designs perfect for stylish modern interiors.",
+        tags: ["Office", "Living Room", "Commercial"],
+      },
+      {
+        number: 5,
+        title: "Modern Wallpaper",
+        image: wallpaper05,
+        description:
+          "Minimal geometric and contemporary designs perfect for stylish modern interiors.",
+        tags: ["Office", "Living Room", "Commercial"],
+      },
+    ],
+
+    comparison: [
+      {
+        fabric: "Non-Woven Wallpaper",
+        bestFor: "Living rooms, bedrooms, offices",
+        durability: "Medium",
+        washability: "★★★☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Vinyl Coated Wallpaper",
+        bestFor: "Kitchens, kids' rooms, high-moisture areas",
+        durability: "High",
+        washability: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Textured / Embossed Wallpaper",
+        bestFor: "Feature walls, luxury interiors",
+        durability: "High",
+        washability: "★★★★☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Fabric Wallpaper",
+        bestFor: "Bedrooms, luxury spaces, low-traffic areas",
+        durability: "Medium",
+        washability: "★☆☆☆☆",
+        easyCare: "Specialist",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Grasscloth / Natural Wallpaper",
+        bestFor: "Zen interiors, accent walls, eco-friendly spaces",
+        durability: "Medium",
+        washability: "★☆☆☆☆",
+        easyCare: "Specialist",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "3D Wallpaper",
+        bestFor: "Feature walls, modern & creative interiors",
+        durability: "High",
+        washability: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Self Adhesive Wallpaper",
+        bestFor: "Rentals, quick makeovers, smooth walls",
+        durability: "Medium",
+        washability: "★★★☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Peel & Stick Wallpaper",
+        bestFor: "DIY projects, temporary makeovers",
+        durability: "Low - Medium",
+        washability: "★★☆☆☆",
+        easyCare: "Easy",
+        priceRange: "₹",
+      },
+      {
+        fabric: "Wallpaper Murals",
+        bestFor: "Statement walls, kids' rooms, commercial spaces",
+        durability: "High",
+        washability: "★★★★☆",
+        easyCare: "Dry clean",
+        priceRange: "₹₹₹₹",
+      },
+    ],
   },
 
   floorings: {
     title: "Floorings",
-    description:
-      "The foundation of every beautiful space begins with the right flooring, and at Yasica Home Decor, we bring you solutions that combine durability with refined aesthetics. Our flooring options are designed to suit a wide range of interiors, from modern apartments to classic homes and commercial spaces. With a focus on quality materials and expert installation, we ensure a finish that not only looks stunning but also stands the test of time. Whether you prefer warm wooden tones, sleek modern finishes, or textured surfaces, our flooring solutions are crafted to enhance the overall ambiance of your space while offering long-lasting performance.",
 
-    images: [flooring, flooring, flooring, flooring],
+    description:
+      "Create beautiful interiors from the ground up with our premium flooring solutions. Whether you prefer the warmth of wooden finishes or the durability of modern vinyl, our flooring collections combine aesthetics, comfort, and long-lasting performance.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Wooden Flooring",
+        image: flooring01,
+        description:
+          "Elegant wooden flooring that brings warmth, character, and timeless beauty to your living spaces.",
+        tags: ["Living Room", "Bedroom", "Luxury"],
+      },
+      {
+        number: 2,
+        title: "Vinyl Flooring",
+        image: flooring02,
+        description:
+          "Water-resistant and highly durable flooring ideal for modern homes and commercial interiors.",
+        tags: ["Office", "Kitchen", "Commercial"],
+      },
+      {
+        number: 3,
+        title: "Laminate Flooring",
+        image: flooring03,
+        description:
+          "Affordable premium flooring with realistic wood textures and easy maintenance.",
+        tags: ["Bedroom", "Living Room", "Apartments"],
+      },
+      {
+        number: 4,
+        title: "Laminate Flooring",
+        image: flooring04,
+        description:
+          "Affordable premium flooring with realistic wood textures and easy maintenance.",
+        tags: ["Bedroom", "Living Room", "Apartments"],
+      },
+      {
+        number: 5,
+        title: "Laminate Flooring",
+        image: flooring05,
+        description:
+          "Affordable premium flooring with realistic wood textures and easy maintenance.",
+        tags: ["Bedroom", "Living Room", "Apartments"],
+      },
+      {
+        number: 6,
+        title: "Laminate Flooring",
+        image: flooring06,
+        description:
+          "Affordable premium flooring with realistic wood textures and easy maintenance.",
+        tags: ["Bedroom", "Living Room", "Apartments"],
+      },
+    ],
+    comparison: [
+      {
+        fabric: "Vitrified Tiles",
+        bestFor: "Living rooms, bedrooms, kitchens, offices",
+        durability: "High",
+        waterResistance: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Ceramic Tiles",
+        bestFor: "Bathrooms, kitchens, balconies",
+        durability: "Medium",
+        waterResistance: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹",
+      },
+      {
+        fabric: "Porcelain Tiles",
+        bestFor: "High-traffic areas, commercial spaces, luxury interiors",
+        durability: "High",
+        waterResistance: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Wooden Flooring (Engineered)",
+        bestFor: "Bedrooms, living rooms, premium interiors",
+        durability: "Medium",
+        waterResistance: "★★★☆☆",
+        easyCare: "Regular care",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Laminate Flooring",
+        bestFor: "Bedrooms, living rooms, budget-friendly spaces",
+        durability: "Medium",
+        waterResistance: "★★☆☆☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "SPC / Vinyl Flooring (Waterproof)",
+        bestFor: "Bathrooms, kitchens, wet areas, rentals",
+        durability: "High",
+        waterResistance: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Luxury Vinyl Tiles (LVT)",
+        bestFor: "Living rooms, bedrooms, offices, retail spaces",
+        durability: "High",
+        waterResistance: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Marble Flooring",
+        bestFor: "Luxury homes, foyers, large living areas",
+        durability: "Very High",
+        waterResistance: "★★★☆☆",
+        easyCare: "Regular polishing",
+        priceRange: "₹₹₹₹₹",
+      },
+      {
+        fabric: "Kota Stone Flooring",
+        bestFor: "Courtyards, balconies, traditional & rustic spaces",
+        durability: "High",
+        waterResistance: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹",
+      },
+      {
+        fabric: "Terracotta Tiles",
+        bestFor: "Balconies, patios, rustic & earthy spaces",
+        durability: "Medium",
+        waterResistance: "★★★☆☆",
+        easyCare: "Regular sealing",
+        priceRange: "₹₹",
+      },
+    ],
   },
 
   mattresses: {
     title: "Mattresses",
-    description:
-      "Experience true comfort with our premium range of mattresses designed to support restful sleep and overall well-being. At Yasica Home Decor, we understand that a good mattress is essential for a healthy lifestyle, which is why we offer products that combine advanced support technology with luxurious comfort. Our mattresses are crafted to provide optimal spinal alignment, pressure relief, and long-lasting durability. Whether you prefer soft cushioning or firm support, our collection caters to every preference, ensuring a personalized sleep experience. Designed with both comfort and quality in mind, our mattresses help you wake up refreshed and ready for the day.",
 
-    images: [mattresses, mattresses, mattresses, mattresses],
+    description:
+      "Sleep better every night with premium mattresses designed to provide exceptional comfort, spinal support, and long-lasting durability. Find the perfect balance between softness and support for your lifestyle.",
+
+    catalog: [
+      {
+        number: 1,
+        title: "Memory Foam",
+        image: mattress01,
+        description:
+          "Advanced memory foam that contours to your body for superior comfort and pressure relief.",
+        tags: ["Luxury", "Orthopedic", "Bedroom"],
+      },
+      {
+        number: 2,
+        title: "Pocket Spring",
+        image: mattress02,
+        description:
+          "Individually wrapped springs provide excellent support while reducing partner movement.",
+        tags: ["Premium", "Hotels", "Couples"],
+      },
+      {
+        number: 3,
+        title: "Orthopedic Mattress",
+        image: mattress03,
+        description:
+          "Engineered to support proper spinal alignment and promote healthier sleep.",
+        tags: ["Back Support", "Medical", "Comfort"],
+      },
+      {
+        number: 4,
+        title: "Orthopedic Mattress",
+        image: mattress04,
+        description:
+          "Engineered to support proper spinal alignment and promote healthier sleep.",
+        tags: ["Back Support", "Medical", "Comfort"],
+      },
+      {
+        number: 5,
+        title: "Orthopedic Mattress",
+        image: mattress05,
+        description:
+          "Engineered to support proper spinal alignment and promote healthier sleep.",
+        tags: ["Back Support", "Medical", "Comfort"],
+      },
+    ],
+
+    comparison: [
+      {
+        fabric: "PU Foam Mattress",
+        bestFor: "Back sleepers, kids, budget-friendly option",
+        support: "Medium",
+        comfort: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "High Density (HD) Foam Mattress",
+        bestFor: "Back & stomach sleepers, firm support",
+        support: "High",
+        comfort: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹₹",
+      },
+      {
+        fabric: "Memory Foam Mattress",
+        bestFor: "Pain relief, pressure relief, body contouring",
+        support: "Medium",
+        comfort: "★★★★☆",
+        easyCare: "Dry clean only",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Latex Mattress",
+        bestFor: "Allergy-friendly, eco-conscious, long-lasting comfort",
+        support: "High",
+        comfort: "★★★★★",
+        easyCare: "Easy",
+        priceRange: "₹₹₹₹₹",
+      },
+      {
+        fabric: "Pocket Spring Mattress",
+        bestFor: "Couples, motion isolation, balanced support",
+        support: "High",
+        comfort: "★★★★☆",
+        easyCare: "Rotate & maintain",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Bonnell Spring Mattress",
+        bestFor: "Back support, firm feel, budget option",
+        support: "Medium",
+        comfort: "★★★★☆",
+        easyCare: "Easy",
+        priceRange: "₹₹",
+      },
+      {
+        fabric: "Orthopedic Mattress",
+        bestFor: "Back pain relief, posture support, seniors",
+        support: "High",
+        comfort: "★★★★☆",
+        easyCare: "Rotate regularly",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Pillow Top Mattress",
+        bestFor: "Extra cushioning, luxury feel, side sleepers",
+        support: "Medium",
+        comfort: "★★★★★",
+        easyCare: "Rotate & maintain",
+        priceRange: "₹₹₹₹",
+      },
+      {
+        fabric: "Hybrid Mattress (Foam + Spring)",
+        bestFor: "All sleepers, best of support & comfort",
+        support: "High",
+        comfort: "★★★★★",
+        easyCare: "Rotate & maintain",
+        priceRange: "₹₹₹₹₹",
+      },
+    ],
   },
 };

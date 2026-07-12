@@ -66,10 +66,23 @@
         @apply relative uppercase text-[0.78rem] tracking-[0.14em] font-medium text-white/90 transition-colors duration-300 hover:text-white;
     }
 
-    .nav-link::after {
+    /* .nav-link::after {
         content: "";
 
         @apply absolute left-0 bottom-[-7px] w-0 h-[1px] bg-white transition-all duration-300;
+    }
+
+    .nav-link:hover::after {
+        @apply w-full;
+    } */
+
+
+    .nav-link::after {
+        content: "";
+
+        @apply absolute left-0 bottom-[-7px] w-0 h-[2px] transition-all duration-300;
+
+        background: #FBBF24;
     }
 
     .nav-link:hover::after {
@@ -147,6 +160,8 @@
 
     .hero-content {
         @apply relative z-10 flex flex-col items-center text-center gap-6 px-6;
+
+        transform: translateY(-30px);
     }
 
     /* SUBTITLE */
@@ -159,7 +174,7 @@
 
     /* TITLE */
 
-    .hero-title {
+    /* .hero-title {
         @apply text-white;
 
         font-size: clamp(3.4rem, 6vw, 6rem);
@@ -173,6 +188,26 @@
         letter-spacing: -0.05em;
 
         text-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    } */
+
+    /* hero title short */
+
+    .hero-title {
+        @apply text-white;
+
+        font-size: clamp(2.8rem, 4.8vw, 5rem);
+
+        line-height: 1.05;
+
+        white-space: nowrap;
+
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 500;
+
+        letter-spacing: -0.04em;
+
+        text-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
     }
 
     /* BUTTON */
@@ -180,9 +215,10 @@
     .hero-btn {
         @apply bg-amber-400 text-black rounded-full uppercase border-none cursor-pointer transition-all duration-300 mt-2;
 
-        padding: 0.95rem 2.3rem;
+        padding: 1.5rem 5rem;
 
-        font-size: 0.78rem;
+        font-size: 1rem;
+
         font-weight: 600;
 
         letter-spacing: 0.08em;
@@ -212,89 +248,216 @@
             @apply text-[0.7rem] tracking-[0.22em];
         }
 
-        .hero-title {
-            @apply text-5xl;
+        /* old mobile style */
+        /* .hero-title {
+    @apply text-5xl;
 
-            line-height: 1;
+    line-height: 1;
+}
+
+.hero-btn {
+    padding: 0.9rem 2rem;
+
+    font-size: 0.72rem;
+} */
+
+        .hero-title {
+            font-size: clamp(2.3rem, 8vw, 3.4rem);
+
+            line-height: 1.05;
+
+            white-space: normal;
         }
 
         .hero-btn {
-            padding: 0.9rem 2rem;
+            padding: 1rem 2.4rem;
 
-            font-size: 0.72rem;
+            font-size: 0.82rem;
         }
     }
 
     /* =========================
-   HOW IT WORKS SECTION
-========================= */
+       HOW IT WORKS SECTION
+    ========================= */
 
     .section-how {
-        @apply bg-brand-light py-16 px-6 md:px-16 text-center;
+        @apply bg-brand-light py-24 px-6 md:px-16;
+    }
+
+    .how-heading {
+        @apply text-center mb-20;
     }
 
     /* GRID */
 
     .how-grid {
-        @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-start gap-10 md:gap-5;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 40px;
+        position: relative;
     }
 
-    /* CARD */
+    /* EACH STEP */
 
-    .step-card {
-        @apply flex flex-col items-center gap-2 text-center;
+    .how-item {
+        position: relative;
+        /* Lower the item's stack order slightly so images can cleanly layer if needed */
+        z-index: 1;
+    }
+
+    .how-item-offset {
+        margin-top: 60px;
     }
 
     /* IMAGE */
 
     .step-img {
-        @apply object-cover rounded-2xl w-full h-[300px] md:w-[350px];
+        width: 50%;
+        /* Forces the image to remain a perfect square on all desktop/Mac widths */
+        aspect-ratio: 1 / 1;
+        height: auto;
+        margin: 0 auto;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 10px;
+        /* Push image above the background SVG line */
+        position: relative;
+        z-index: 3;
     }
 
     /* CONTENT */
 
     .step-content {
-        @apply flex flex-row items-center mt-4 text-left;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 18px;
+        margin-top: 22px;
+        width: 100%;
+        position: relative;
+        z-index: 3;
     }
 
     /* NUMBER */
 
     .step-number {
-        @apply text-brand-coffee md:text-[9rem];
-
         font-family: "Playfair Display", serif;
         font-style: italic;
+        font-size: 5.5rem;
+        line-height: .9;
 
-        font-size: 6rem;
-
-        line-height: 1;
-
-        min-width: 55px;
-
-        margin-top: -10px;
-        margin-right: 10px;
-        margin-bottom: 15px;
+        @apply text-brand-dark;
     }
-
-    /* TEXT GROUP */
 
     .step-text-group {
-        @apply flex flex-col;
+        margin-top: 12px;
     }
-
-    /* TITLE */
 
     .step-title {
-        @apply text-2xl md:text-3xl font-bold text-brand-dark;
-
         font-family: "Playfair Display", serif;
         font-style: italic;
+        font-size: clamp(2rem, 2vw, 2.7rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #3d2d24;
     }
 
-    /* TEXT */
-
     .step-text {
-        @apply text-base md:text-lg text-brand-tan leading-relaxed mt-1 max-w-[160px] md:max-w-[180px];
+        margin-top: 8px;
+        color: #A6846B;
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 200px;
+    }
+
+    .connector {
+        position: absolute;
+        width: 280px;
+        height: 80px;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .connector-1 {
+        left: 18%;
+        top: 26%;
+    }
+
+    .connector-2 {
+        left: 44%;
+        top: 10%;
+    }
+
+    .connector-3 {
+        left: 69%;
+        top: 26%;
+    }
+
+    @media (max-width:1024px) {
+        .connector {
+            display: none;
+        }
+    }
+
+    /* TABLET / LAPTOP RESPONSIVE OVERRIDE */
+
+    /* Hides or tames the lines just before they get too crammed on 13-inch/14-inch screens */
+    @media (max-width: 1340px) and (min-width: 1025px) {
+        .step-line {
+            opacity: 0.4;
+            /* Softens them or use 'display: none;' if you want them completely gone on tight screens */
+        }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1024px) {
+
+        .how-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 70px 40px;
+        }
+
+        .how-item-offset {
+            margin-top: 0;
+        }
+
+        .step-line {
+            display: none;
+        }
+
+        .step-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+    }
+
+    @media (max-width:768px) {
+
+        .section-how {
+            padding: 80px 24px;
+        }
+
+        .how-heading {
+            margin-bottom: 60px;
+        }
+
+        .how-grid {
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .step-img {
+            /* Kept square on mobile devices as well */
+            height: auto;
+            aspect-ratio: 1 / 1;
+        }
+
+        .step-content {
+            justify-content: center;
+            text-align: left;
+        }
     }
 
 
@@ -741,6 +904,15 @@
             max-width: 180px;
             margin: 0 auto;
         }
+
+        .values-divider {
+            width: 40px;
+            height: 2px;
+            @apply bg-brand-coffee mx-auto;
+            border-radius: 2px;
+            margin-bottom: 14px;
+            margin-top: 15px;
+        }
     }
 
     /* ------------ contact section ---------------*/
@@ -785,12 +957,12 @@
     /* Paste this inside your @layer components { ... } block in index.css */
 
     .footer-main {
-        @apply bg-brand-coffee text-white px-8 md:px-16 lg:px-24 pt-20 pb-12;
-        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12;
+        @apply bg-brand-coffee text-white px-6 lg:px-12 pt-20 pb-12;
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
     }
 
     .footer-brand {
-        @apply flex flex-col gap-6 lg:pr-8;
+        @apply flex flex-col gap-6 lg:pr-8 items-center lg:items-start;
     }
 
     .footer-logo {
@@ -799,7 +971,7 @@
     }
 
     .footer-brand-desc {
-        @apply text-white/70 text-base leading-relaxed;
+        @apply text-white/70 text-base leading-relaxed text-center lg:text-left;
     }
 
     .footer-col {
@@ -858,7 +1030,7 @@
     /* ------------- gallery page ----------- */
 
     .gallery-page {
-        @apply bg-[#E2E0D5] min-h-screen py-20 px-6 md:px-16;
+        @apply bg-brand-light min-h-screen py-20 px-6 md:px-16;
     }
 
     .gallery-page-container {
@@ -976,7 +1148,7 @@
     }
 
     .gallery-load-btn {
-        @apply px-8 py-3 border border-brand-dark text-brand-dark text-sm tracking-[0.15em] uppercase hover:bg-brand-dark hover:text-white transition-all duration-300;
+        @apply px-8 py-3 border border-brand-dark text-brand-dark text-sm tracking-[0.15em] uppercase hover:bg-brand-dark hover:text-white transition-all duration-300 rounded-full;
     }
 
     /* Mobile */
@@ -1062,7 +1234,7 @@
     /* ───────── PRODUCT PAGE ───────── */
 
     .product-page {
-        @apply min-h-screen bg-brand-cream flex items-center pt-28 pb-20;
+        @apply min-h-screen bg-brand-light flex items-center pt-28 pb-20;
     }
 
     .product-container {
@@ -1203,6 +1375,387 @@
         .primary-btn {
             @apply w-full;
         }
+    }
+
+    /* =========================
+   PRODUCT CATALOG CARD
+========================= */
+
+    .catalog-card {
+        @apply flex flex-col;
+    }
+
+    .catalog-image-wrapper {
+        @apply overflow-hidden rounded-xl;
+    }
+
+    .catalog-image {
+        @apply w-full object-cover transition-transform duration-500;
+        height: 320px;
+    }
+
+    .catalog-card:hover .catalog-image {
+        @apply scale-105;
+    }
+
+    .catalog-number {
+        @apply mt-6 text-5xl text-brand-tan italic;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .catalog-subtitle {
+        @apply text-brand-tan text-xs tracking-[0.25em] uppercase mb-3 flex items-center gap-3;
+    }
+
+    .catalog-subtitle::before {
+        content: "";
+        width: 32px;
+        height: 1px;
+        background-color: rgba(60, 40, 20, 0.5);
+        display: block;
+    }
+
+
+    .catalog-title {
+        @apply mt-3 text-[1.75rem] leading-snug text-brand-dark;
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+    }
+
+    .catalog-description {
+        @apply mt-3 text-[0.9rem] leading-7 text-brand-tan;
+        min-height: 60px;
+    }
+
+    .catalog-tags {
+        @apply flex flex-wrap gap-2 mt-4;
+    }
+
+    .catalog-tag {
+        @apply px-3 py-1 rounded-full border border-[#d4b896] text-[#9a7a56] text-xs;
+    }
+
+    .catalog-btn {
+        @apply mt-6 px-7 py-[10px] rounded-full border border-brand-dark text-brand-dark text-sm transition-all duration-300 w-fit;
+    }
+
+    .catalog-btn:hover {
+        @apply bg-brand-dark text-white;
+    }
+
+    /* =========================
+   PRODUCT CAROUSEL
+========================= */
+
+    .catalog-section {
+        @apply bg-brand-light pt-32 pb-24;
+    }
+
+    .catalog-container {
+        @apply max-w-7xl mx-auto px-6;
+    }
+
+    .catalog-swiper {
+        @apply overflow-visible;
+    }
+
+    .catalog-swiper .swiper-slide {
+        @apply h-auto;
+    }
+
+    /* External pagination dots */
+    .catalog-pagination {
+        @apply flex items-center justify-center gap-2 mt-12;
+    }
+
+    .catalog-pagination .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #d8c79f;
+        opacity: 1;
+        transition: width 0.3s ease, background 0.3s ease;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .catalog-pagination .swiper-pagination-bullet-active {
+        width: 28px;
+        background: #b98b3c;
+    }
+
+    /* =========================
+   FABRIC GUIDE
+========================= */
+
+    .fg-section {
+        @apply bg-brand-cream py-20;
+    }
+
+    .fg-container {
+        @apply max-w-6xl mx-auto px-6;
+    }
+
+    .fg-heading {
+        @apply text-center mb-12;
+    }
+
+    .fg-subtitle {
+        @apply mt-4 max-w-xl mx-auto text-base leading-relaxed text-brand-tan;
+
+    }
+
+
+
+
+
+    .fg-table {
+        @apply w-full;
+        --fg-cols: 6;
+    }
+
+    .fg-header-row {
+        @apply grid gap-6 pb-4 border-b border-stone-300;
+        grid-template-columns: repeat(var(--fg-cols), 1fr);
+    }
+
+    .fg-th {
+        @apply text-xs uppercase tracking-[0.18em] font-semibold;
+        font-family: "Poppins", sans-serif;
+        color: #a89880;
+    }
+
+    .fg-row {
+        @apply grid gap-6 py-5 border-b border-stone-200 transition-colors duration-200;
+        grid-template-columns: repeat(var(--fg-cols), 1fr);
+    }
+
+    .fg-row:last-child {
+        @apply border-none;
+    }
+
+    /* .fg-row:hover {
+        @apply bg-stone-50/60;
+    } */
+
+    .fg-td {
+        @apply text-sm;
+        font-family: "Playfair Display", serif;
+        color: #4a3f35;
+    }
+
+    .fg-row>.fg-td:first-child {
+        font-weight: 500;
+        color: #2e261e;
+    }
+
+    .fg-row>.fg-td:nth-child(2) {
+        font-family: "Poppins", sans-serif;
+
+    }
+
+    .fg-dot-cell {
+        @apply flex items-center gap-2 text-sm;
+        font-family: "Poppins", sans-serif;
+        color: #4a3f35;
+    }
+
+    .fg-dot {
+        @apply w-2 h-2 rounded-full flex-shrink-0;
+    }
+
+    .fg-na {
+        color: #c5b8a8;
+    }
+
+    .fg-bars {
+        @apply flex items-center gap-[3px];
+    }
+
+    .fg-bar {
+        @apply h-[7px] w-6 rounded-full bg-brand-light;
+    }
+
+    .fg-bar-active {
+        @apply bg-brand-tan;
+    }
+
+    .fg-price {
+        @apply text-sm;
+        font-family: "Poppins", sans-serif;
+        color: #4a3f35;
+    }
+
+    /* @media (max-width: 1024px) {
+        .fg-table {
+            --fg-cols: 4;
+        }
+
+        .fg-header-row>*:nth-child(n+5),
+        .fg-row>*:nth-child(n+5) {
+            display: none;
+        }
+    } */
+
+    .fg-cta {
+        @apply flex justify-center mt-14;
+    }
+
+    .fg-btn {
+        @apply inline-flex items-center justify-center px-10 py-4 bg-brand-dark text-white uppercase tracking-[0.18em] text-sm transition-all duration-300 border border-brand-dark rounded-full;
+    }
+
+    .fg-btn:hover {
+        @apply bg-transparent text-brand-dark;
+    }
+
+    @media (max-width: 768px) {
+
+        .fg-section {
+            @apply py-14;
+        }
+
+        .fg-container {
+            @apply px-4;
+        }
+
+        .fg-heading {
+            @apply mb-8;
+        }
+
+        .fg-subtitle {
+            @apply text-sm;
+        }
+
+        .fg-header-row,
+        .fg-row {
+            gap: 10px;
+        }
+
+        .fg-th {
+            font-size: 9px;
+            letter-spacing: .12em;
+        }
+
+        .fg-td {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .fg-dot-cell {
+            font-size: 11px;
+            gap: 4px;
+        }
+
+        .fg-dot {
+            width: 5px;
+            height: 5px;
+        }
+
+        .fg-bars {
+            @apply flex items-center gap-[3px];
+            transform: translateY(8px);
+        }
+
+        .fg-bar {
+            width: 10px;
+            height: 4px;
+        }
+
+        .fg-price {
+            font-size: 11px;
+        }
+    }
+
+    /* =========================
+   PRODUCT CAROUSEL
+========================= */
+
+    .catalog-section {
+        @apply bg-brand-light pt-32 pb-20;
+    }
+
+    .catalog-container {
+        @apply max-w-6xl mx-auto px-6;
+    }
+
+    /* Heading */
+
+    .catalog-heading {
+        @apply max-w-2xl mb-14;
+    }
+
+    .catalog-description-top {
+        @apply mt-5 text-lg leading-relaxed text-brand-tan;
+    }
+
+    /* Swiper */
+
+    .catalog-swiper {
+        @apply overflow-visible;
+    }
+
+    .catalog-swiper .swiper-slide {
+        @apply h-auto;
+    }
+
+    /* Pagination */
+
+    .catalog-pagination {
+        @apply flex justify-center items-center gap-2 mt-14;
+    }
+
+    .catalog-pagination .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+
+        border-radius: 9999px;
+
+        background: #d9c8a2;
+
+        opacity: 1;
+
+        transition: all .35s ease;
+    }
+
+    .catalog-pagination .swiper-pagination-bullet-active {
+        width: 30px;
+
+        background: #b78a45;
+    }
+
+    /* Tablet */
+
+    @media (max-width:1024px) {
+
+        .catalog-heading {
+            @apply mb-16;
+        }
+
+    }
+
+    /* Mobile */
+
+    @media(max-width:768px) {
+
+        .catalog-section {
+            @apply pt-24 pb-16;
+        }
+
+        .catalog-container {
+            @apply px-5;
+        }
+
+        .catalog-heading {
+            @apply mb-14;
+        }
+
+        .catalog-description-top {
+            @apply text-base;
+        }
+
     }
 
     /* ── BOOKING PAGE ── */

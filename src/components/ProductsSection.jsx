@@ -1,5 +1,5 @@
 import { ProductCard } from "../components/ProductCard";
-import { cards } from "../data/Data";
+import { cards } from "../data/cards.js";
 
 export const ProductsSection = () => {
   return (

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import logo from "../assets/logo.svg";
 import { HiMenu, HiX } from "react-icons/hi";
-import { links } from "../data/Data";
+import { links } from "../data/navbar.js";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);

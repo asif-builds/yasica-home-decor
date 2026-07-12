@@ -1,34 +1,31 @@
 import { useState } from "react";
 import { Navbar } from "../components/Navbar";
 import { Footer } from "../components/Footer";
-import { galleryImages } from "../data/Data";
+import { galleryImages, filters } from "../data/gallery.js";
 import { FadeIn } from "../components/FadeIn";
-
-const filters = [
-  { label: "All", value: "all" },
-  { label: "Curtains", value: "curtains" },
-  { label: "Blinds", value: "blinds" },
-  { label: "Upholstery", value: "upholstery" },
-  { label: "Wallpapers", value: "wallpapers" },
-  { label: "Floorings", value: "floorings" },
-  { label: "Mattresses", value: "mattresses" },
-];
+import { useMemo } from "react";
 
 export const Gallery = () => {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [visibleImages, setVisibleImages] = useState(9);
+  const [visibleImages, setVisibleImages] = useState(12);
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const filtered =
-    activeFilter === "all"
-      ? galleryImages
-      : galleryImages.filter((img) => img.category === activeFilter);
+  const filtered = useMemo(() => {
+    const images =
+      activeFilter === "all"
+        ? galleryImages
+        : galleryImages.filter((img) => img.category === activeFilter);
 
-  const loadMore = () => setVisibleImages((prev) => prev + 6);
+    return [...images].sort(() => Math.random() - 0.5);
+  }, [activeFilter]);
+
+  const loadMore = () => setVisibleImages((prev) => prev + 12);
 
   return (
     <>
       <Navbar />
+
+      {/* Modal */}
       {selectedImage && (
         <div className="gallery-modal" onClick={() => setSelectedImage(null)}>
           <div
@@ -44,18 +41,21 @@ export const Gallery = () => {
 
             <img
               src={selectedImage.src}
-              alt={selectedImage.title}
+              alt={selectedImage.category}
               className="gallery-modal-image"
             />
           </div>
         </div>
       )}
+
       <section className="gallery-page">
         <div className="gallery-page-container">
           <FadeIn>
             <div className="gallery-heading">
               <p className="gallery-subtitle">Gallery</p>
+
               <h1 className="section-title">Our Work</h1>
+
               <p className="gallery-description">
                 Explore our curated collection of premium home decor
                 installations across Kolkata and beyond — from luxurious
@@ -64,16 +64,18 @@ export const Gallery = () => {
             </div>
           </FadeIn>
 
-          {/* Filter Pills */}
+          {/* Filters */}
           <FadeIn delay={0.1}>
             <div className="gallery-filters">
               {filters.map((f) => (
                 <button
                   key={f.value}
-                  className={`gallery-filter-btn ${activeFilter === f.value ? "gallery-filter-btn--active" : ""}`}
+                  className={`gallery-filter-btn ${
+                    activeFilter === f.value ? "gallery-filter-btn--active" : ""
+                  }`}
                   onClick={() => {
                     setActiveFilter(f.value);
-                    setVisibleImages(9);
+                    setVisibleImages(12);
                   }}
                 >
                   {f.label}
@@ -82,7 +84,7 @@ export const Gallery = () => {
             </div>
           </FadeIn>
 
-          {/* Grid */}
+          {/* Gallery Grid */}
           <FadeIn delay={0.2}>
             <div className="gallery-grid">
               {filtered.slice(0, visibleImages).map((image, index) => (
@@ -93,19 +95,16 @@ export const Gallery = () => {
                 >
                   <img
                     src={image.src}
-                    alt={image.title}
+                    alt={image.category}
                     className="gallery-image"
                     loading="lazy"
                   />
-                  <div className="gallery-card-overlay">
-                    <p className="gallery-card-title">{image.title}</p>
-                  </div>
                 </div>
               ))}
             </div>
           </FadeIn>
 
-          {/* Empty state */}
+          {/* Empty State */}
           {filtered.length === 0 && (
             <div className="gallery-empty">
               <p>No images found for this category.</p>
@@ -122,6 +121,7 @@ export const Gallery = () => {
           )}
         </div>
       </section>
+
       <FadeIn delay={0.2}>
         <Footer />
       </FadeIn>
